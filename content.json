@@ -1,35 +1,35 @@
 {
   "name": "Prince-Solomon Boadu",
   "subtitle": "Ports · Supply Chain · Logistics",
-  "headline": "Transportation and supply chain researcher studying smart ports, inland waterways and sustainable freight.",
-  "photo": "",
+  "headline": "Transportation and supply chain researcher working on semiconductor supply chain resilience, smart ports systems, emerging road technology and sustainable freight.",
+  "photo": "assets/1796409270310-IMG-20250915-WA0064.jpg",
   "email": "solomon.boadu@ndsu.edu",
   "location": "Fargo, North Dakota",
-  "status": "Open to US logistics internships and research collaboration.",
+  "status": "Open to network, employment opportunities and research collaboration.",
   "bio": [
-    "I am a Ph.D. candidate in Transportation and Supply Chain Management at North Dakota State University and a Graduate Research Assistant, working under Dr. Ranjit Godavarthy.",
-    "My work sits between transportation research and hands-on logistics practice. Before my doctoral studies I spent more than six years in freight forwarding, fleet management and port operations in Ghana, clearing cargo through customs, planning routes, inspecting ferry vessels and training operations teams.",
-    "My research covers smart ports, sustainable supply chain solutions, inland waterway transport and maritime trade documentation."
+    "I am a dedicated researcher, educator, and supply chain management professional with a strong interest in logistics, transportation, operations management, and emerging technologies. My research focuses on supply chain resilience, intelligent transportation systems, semiconductor supply networks, smart port ecosystems, and the application of artificial intelligence and data analytics to complex industry challenges. I possess strong analytical, research, problem-solving, and academic writing skills, complemented by teaching experience at both undergraduate and doctoral levels. I am passionate about bridging academic research and industry practice through innovative, evidence-based solutions that enhance operational efficiency, resilience, and sustainability. My professional ambition is to become a leading scholar and industry expert who contributes to knowledge development, technological innovation, and strategic decision-making in global supply chain and transportation systems."
   ],
   "tags": [
-    "Smart Ports",
+    "Semiconductor Supply Chain Resilience",
+    "Smart Ports Concept",
     "Sustainable Supply Chains",
     "Inland Waterways",
     "Maritime Logistics",
-    "Freight Operations"
+    "Freight Operations",
+    "Road Safety Analysis"
   ],
   "links": [
     {
       "label": "Google Scholar",
-      "url": ""
-    },
-    {
-      "label": "ORCID",
-      "url": ""
+      "url": "https://scholar.google.com/citations?hl=en&user=NSkQDYEAAAAJ"
     },
     {
       "label": "LinkedIn",
-      "url": ""
+      "url": "www.linkedin.com/in/solomon-boadu426"
+    },
+    {
+      "label": "ORCID",
+      "url": "https://orcid.org/0009-0008-3314-9342"
     }
   ],
   "news": [
@@ -69,7 +69,7 @@
   ],
   "research": [
     {
-      "title": "Smart ports",
+      "title": "Smart ports concept",
       "text": "How digital and automated technologies are reshaping port operations, reviewed across a decade of literature."
     },
     {
@@ -90,6 +90,61 @@
     }
   ],
   "publications": [
+    {
+      "title": "Internet of things in rural agricultural freight transportation. A case study of North Dakota State",
+      "authors": "Solomon Boadu, Emmanuel Anu Thompson, Ranjit Godavarthy, Evans Akoto, Kwabena Dadson, Herman Benjamin Atuobi",
+      "venue": "Transportation Research Part E: Logistics and Transportation Review",
+      "year": "2026",
+      "type": "journal",
+      "url": "10.1016/j.tre.2026.104929",
+      "themes": [
+        "Internet of Things"
+      ]
+    },
+    {
+      "title": "Decision-support systems in container terminal automation: a systematic review of digital twin-expert system integration",
+      "authors": "Emmanuel Anu Thompson, Diomo Motuba, Pan Lu, Philip Kofi Alimo, Bernard Kwei Tetteh, Gideon Ofori-Addai, Ruhaimatu Abudu, Solomon Boadu, Afia Twumwaa Agyemang-Duah",
+      "venue": "Australian Journal of Maritime & Ocean Affairs",
+      "year": "2026",
+      "type": "journal",
+      "url": "https://doi.org/10.1080/18366503.2026.2646718",
+      "themes": [
+        "Container Terminal Automation"
+      ]
+    },
+    {
+      "title": "Towards container terminal automation: a fuzzy decision-support framework for prioritising digital twin adoption determinants",
+      "authors": "Emmanuel Anu Thompson, Solomon Boadu, Imran Badshah, Bernard Kwei Tetteh, Evans Akoto Tetteh, Ruhaimatu Abudu, Pan Lu, Diomo Motuba",
+      "venue": "Australian Journal of Maritime & Ocean Affairs",
+      "year": "2026",
+      "type": "journal",
+      "url": "https://doi.org/10.1080/18366503.2026.2705740",
+      "themes": [
+        "Container Terminal Automation"
+      ]
+    },
+    {
+      "title": "Toward Freight Mobility-as-a-Service Through Digital Freight Platforms and Multimodal Operations",
+      "authors": "Emmanuel Anu Thompson, Solomon Boadu, Evans Tetteh Akoto, Diomo Motuba, Pan Lu",
+      "venue": "Transportation Research Today",
+      "year": "2026",
+      "type": "journal",
+      "url": "10.1016/j.trt.2026.100022",
+      "themes": [
+        "MaaS"
+      ]
+    },
+    {
+      "title": "How Can Autonomous Truck Systems Transform North Dakota’s Agricultural Supply Chain Industry?",
+      "authors": "Emmanuel Anu Thompson, Jeremy Mattson, Pan Lu, Evans Tetteh Akoto, Solomon Boadu, Herman Benjamin Atuobi, Kwabena Dadson, Denver Tolliver",
+      "venue": "Future Transportation",
+      "year": "2025",
+      "type": "journal",
+      "url": "https://doi.org/10.3390/futuretransp5030100",
+      "themes": [
+        "Autonomous Truck Systems"
+      ]
+    },
     {
       "year": "2025",
       "type": "journal",
@@ -156,14 +211,12 @@
       "place": "Fargo, ND",
       "dates": "August 2024 to present",
       "points": [
-        "Conduct transportation research including data collection, statistical analysis and presentation of findings",
-        "Prepare laboratory experiments and coordinate tutorial sessions for undergraduate students",
-        "Organize academic seminars and coordinate research group meetings",
-        "Supervisor: Dr. Ranjit Godavarthy"
+        "Conduct transportation research including data collection, statistical analysis and presentation of findings.",
+        "Organize academic seminars and coordinate research group meetings"
       ]
     },
     {
-      "role": "Assistant Operations Manager",
+      "role": "Assistant Operations Supervisor",
       "org": "Rook Express Logistics Company",
       "place": "Accra, Ghana",
       "dates": "May 2017 to July 2018",
@@ -176,7 +229,7 @@
       ]
     },
     {
-      "role": "Operations Coordinator",
+      "role": "Assistant Station Coordinator(NSP)",
       "org": "Volta Lake Transport Company",
       "place": "Ghana",
       "dates": "September 2015 to August 2016",
@@ -202,7 +255,7 @@
     {
       "degree": "Ph.D. candidate",
       "school": "North Dakota State University, Fargo, ND",
-      "dates": "Expected 2027",
+      "dates": "Expected 2028",
       "field": "Transportation and Supply Chain Management"
     },
     {
@@ -240,16 +293,12 @@
   ],
   "teaching": [
     {
-      "title": "Undergraduate laboratory and tutorial support",
-      "text": "Prepare laboratory experiments and coordinate tutorial sessions for undergraduate students at North Dakota State University."
+      "title": "Academic workshops",
+      "text": "IMRAD+ workshop, \nOrientation to IMRAD + Methods"
     },
     {
-      "title": "Research seminars",
-      "text": "Organize academic seminars and coordinate research group meetings."
-    },
-    {
-      "title": "Operations training",
-      "text": "Led safety and operations training for teams of 10 to 15+ employees in Ghana's ferry and logistics industry."
+      "title": "Business Software Applications",
+      "text": "Instruct students on:\nUnderstanding, use, and apply technology to demonstrate creativity and solve problems.\nIdentifying the social, aesthetic, and ethical implications of technology decisions.\nAnalyzing how technology shapes, limits, and augments our experiences and understanding."
     }
   ],
   "resources": [],
