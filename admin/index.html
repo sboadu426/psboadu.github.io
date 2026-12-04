@@ -5,69 +5,103 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Site editor</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#0f2d3d;--mist:#eef2f1;--teal:#1f6f6b;--signal:#f2c230;--line:#c9d4d2}
+:root{--navy:#0c3a5a;--blue:#175c8c;--gold:#e2b04a;--gold2:#b8862b;--brown:#1c1411;--paper:#faf7f2;--ink:#173a57;--text:#2a3a47;--sand:#f1e6d0;--line:#d8d2c6;--sans:'Source Sans 3',system-ui,sans-serif;--serif:'Fraunces',Georgia,serif}
 *{box-sizing:border-box}
-body{margin:0;background:var(--mist);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
-.w{max-width:52rem;margin:auto;padding:1rem 1rem 6rem}
-h1{font-size:1.6rem}
-h2{font-size:1.2rem;margin:2.5rem 0 .5rem;padding-top:1rem;border-top:2px solid var(--ink)}
-label{display:block;margin:.7rem 0 0;font-weight:600;font-size:.9rem}
-input,textarea,select{display:block;width:100%;margin-top:.25rem;padding:.55rem;border:1px solid #8aa0a6;border-radius:6px;font:inherit;background:#fff;color:var(--ink)}
-textarea{min-height:5rem}
-fieldset{margin:1rem 0;padding:.5rem 1rem 1rem;border:1px solid var(--line);border-radius:8px;background:#fff}
-legend{font-weight:700;padding:0 .4rem}
-button{font:inherit;font-weight:600;padding:.5rem .9rem;border:2px solid var(--ink);border-radius:6px;background:#fff;color:var(--ink);cursor:pointer;margin:.6rem .4rem 0 0}
-button.p{background:var(--ink);color:#fff}
-button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--signal);outline-offset:2px}
-.bar{position:fixed;left:0;right:0;bottom:0;background:var(--ink);color:#fff;padding:.7rem 1rem;display:flex;gap:1rem;align-items:center;justify-content:center}
-.bar button{margin:0;border-color:var(--signal)}
-.bar button.p{background:var(--signal);color:var(--ink)}
-.note{font-size:.9rem;color:#4b6470}
-#msg{min-height:1.4rem}
-.err{color:#a3261b;font-weight:600}
-.ok{color:#1f6f3b;font-weight:600}
+body{margin:0;background:var(--navy);color:var(--text);font:400 1rem/1.5 var(--sans)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;background:var(--paper);min-height:100vh}
+.banner{position:relative;background:var(--blue);background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.05) 0 34px,transparent 34px 68px);color:#fff;overflow:hidden;height:130px}
+.banner svg.art{position:absolute;right:0;bottom:0;height:100%;width:62%;pointer-events:none}
+.brand{position:relative;display:flex;align-items:center;gap:16px;padding:30px 24px 0}
+.brand h1{font:700 2.2rem/1.05 var(--serif);margin:0}
+.brand small{display:block;margin-top:6px;font:600 .75rem var(--sans);letter-spacing:.18em;text-transform:uppercase;color:#d6e6f2}
+.logo{flex:none;width:52px;height:52px}
+nav.main{background:var(--brown);display:flex;flex-wrap:wrap}
+nav.main a{flex:1 1 auto;text-align:center;padding:.75rem 1rem;color:#fff;text-decoration:none;font:600 .95rem var(--sans);border-right:1px solid #3a2e29}
+nav.main a:last-child{border:0}
+nav.main a:hover{background:#2c211c}
+.body{padding:24px}
+.toolbar{display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:center;justify-content:space-between;background:var(--sand);border:1px solid #e0cfa8;border-radius:6px;padding:.8rem 1rem;margin-bottom:18px}
+.toolbar b{font:700 .95rem var(--sans);color:var(--ink)}
+.stat{font-size:.82rem;font-weight:600;color:#1d7a4a}
+.stat.dirty{color:#a35a00}
+.stat.err{color:#a3261b}
+.btns{display:flex;flex-wrap:wrap;gap:.5rem}
+button,.btn{font:600 .85rem var(--sans);padding:.4rem .9rem;border:1.5px solid var(--ink);border-radius:5px;background:#fff;color:var(--ink);cursor:pointer;text-decoration:none;display:inline-block}
+button:hover,.btn:hover{background:#eef3f7}
+button.pri{background:var(--gold2);border-color:var(--gold2);color:#fff}
+button.pri:hover{background:#9c701f}
+button.dng{color:#a3261b;border-color:#e3b5b0}
+button:disabled{opacity:.5;cursor:default}
+.layout{display:grid;grid-template-columns:190px minmax(0,1fr);gap:18px;align-items:start}
+.side{background:#fff;border:1px solid var(--line);border-radius:6px;padding:8px;position:sticky;top:10px}
+.side button{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;border:0;border-radius:4px;padding:.5rem .7rem;margin:1px 0;background:none;font:600 .88rem var(--sans);color:var(--ink)}
+.side button:hover{background:#eef3f7}
+.side button.on{background:var(--ink);color:#fff}
+.side small{font-weight:600;font-size:.7rem;opacity:.65}
+.panel{background:#fff;border:1px solid var(--line);border-radius:6px;padding:20px 22px 26px;min-width:0}
+.panel h2{font:700 1.7rem var(--serif);color:var(--ink);margin:0 0 .8rem;display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.hint{color:#667682;font-size:.9rem;margin:-.3rem 0 1rem}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.full{grid-column:1/-1}
+label{display:block;margin:.8rem 0 0;font:700 .7rem var(--sans);letter-spacing:.07em;text-transform:uppercase;color:#667682}
+input,textarea,select{display:block;width:100%;margin-top:.25rem;padding:.55rem .65rem;border:1px solid #d6c9b0;border-radius:5px;font:400 .95rem var(--sans);background:#fffdf9;color:var(--text);text-transform:none;letter-spacing:0}
+input[hidden]{display:none}
+textarea{min-height:5.5rem;resize:vertical}
+.entry{border:1px solid var(--line);border-radius:6px;padding:4px 16px 14px;margin:0 0 14px;background:#fffdf9}
+.entry .head{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-top:.8rem}
+.entry .head b{font:700 1rem var(--serif);color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.entry .tools{display:flex;gap:.4rem;flex:none}
+.entry .tools button{padding:.2rem .6rem;font-size:.78rem}
+.photo{display:flex;gap:16px;align-items:flex-start;margin:.4rem 0 .6rem}
+.photo .pv{flex:none;width:84px;height:110px;border-radius:3px;background:var(--blue);color:var(--gold);display:grid;place-items:center;font:700 1.6rem var(--serif);overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.3)}
+.photo .pv img{width:100%;height:100%;object-fit:cover}
+.photo .btns{flex-direction:column;align-items:flex-start}
+.photo.sm .pv{width:96px;height:72px}
+.sub{font:700 1.1rem var(--serif);color:var(--ink);margin:1.6rem 0 .4rem;padding-top:1rem;border-top:1px solid var(--line)}
+.msg{padding:.6rem .8rem;border-radius:5px;margin:.8rem 0;font-size:.92rem}
+.msg.err{background:#fbe4e1;color:#8c1f15}
+.msg.ok{background:#dcf2e5;color:#17613a}
+.login{max-width:30rem}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.side{position:static;display:flex;flex-wrap:wrap}.side button{width:auto}.grid{grid-template-columns:1fr}.banner svg.art{opacity:.3;width:100%}.brand h1{font-size:1.6rem}}
 </style>
 </head>
 <body>
-<div class="w">
-<h1>Site editor</h1>
-<div id="login">
-  <p>Sign in with your GitHub repository and a personal access token. The token stays in this browser tab only and is cleared when you close it.</p>
-  <label>Repository (owner/name)<input id="repo" placeholder="yourusername/yourusername.github.io"></label>
-  <label>Branch<input id="branch" value="main"></label>
-  <label>Access token<input id="tok" type="password" autocomplete="off"></label>
-  <button class="p" id="go">Connect</button>
-  <p id="msg" role="status"></p>
-</div>
-<div id="ed" hidden>
-  <div id="form"></div>
-  <div class="bar"><span id="msg2" role="status"></span><button class="p" id="save">Save changes</button></div>
-</div>
+<div class="wrap">
+<header class="banner">
+<svg class="art" viewBox="0 0 640 156" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><path d="M40 120 C200 10 380 10 600 70" fill="none" stroke="#cfe3f2" stroke-width="1.4" stroke-dasharray="5 6" opacity=".7"/><g transform="translate(340 14) rotate(8)" fill="#e9f3fa"><path d="M0 6 L28 6 L36 0 L40 0 L35 6 L44 8 L35 10 L40 16 L36 16 L28 10 L0 10 Z"/></g><g fill="#cfe3f2"><rect x="180" y="82" width="104" height="40"/><path d="M172 84 L232 56 L292 84 Z"/></g><g fill="#175c8c"><rect x="192" y="96" width="20" height="26"/><rect x="220" y="96" width="20" height="26"/><rect x="248" y="96" width="20" height="26"/></g><g transform="translate(60 100)"><rect width="46" height="22" rx="2" fill="#e9f3fa"/><rect x="46" y="6" width="22" height="16" rx="2" fill="#cfe3f2"/><circle cx="14" cy="24" r="6" fill="#0c3a5a" stroke="#e9f3fa" stroke-width="2"/><circle cx="56" cy="24" r="6" fill="#0c3a5a" stroke="#e9f3fa" stroke-width="2"/></g><g transform="translate(360 40)"><rect x="2" y="0" width="150" height="4" fill="#e9f3fa"/><path d="M118 0 V80 M138 0 V80 M118 20 H138 M118 40 H138 M118 60 H138" stroke="#e9f3fa" stroke-width="2" fill="none"/><path d="M118 4 L60 4" stroke="#e9f3fa" stroke-width="2"/><rect x="40" y="6" width="14" height="10" fill="#e2b04a"/></g><g transform="translate(340 84)"><path d="M0 28 H190 L174 50 H18 Z" fill="#e9f3fa"/><g fill="#e2b04a"><rect x="30" y="8" width="26" height="20"/><rect x="58" y="8" width="26" height="20"/><rect x="86" y="8" width="26" height="20"/></g><g fill="#9cc2dd"><rect x="44" y="-12" width="26" height="20"/><rect x="72" y="-12" width="26" height="20"/></g><rect x="136" y="-8" width="24" height="36" fill="#cfe3f2"/><rect x="144" y="-20" width="8" height="12" fill="#cfe3f2"/></g></svg>
+<div class="brand"><svg class="logo" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="26" fill="#0c3a5a" stroke="#e2b04a" stroke-width="4"/><path d="M16 38 C24 22 34 40 44 22" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M38 20 H45 V27" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><div><h1 id="nm">Site editor</h1><small id="sb">Ports · Supply Chain · Logistics</small></div></div>
+</header>
+<nav class="main" aria-label="Site pages"><a href="../#/home">Home</a><a href="../#/research">Research</a><a href="../#/publications">Publications</a><a href="../#/resources">Resources</a><a href="../#/teaching">Teaching</a><a href="../#/gallery">Gallery</a><a href="../#/contact">Contact</a></nav>
+<div class="body" id="root"></div>
 </div>
 <script>
-const TOP=[['name','Name'],['subtitle','Line under your name (banner)'],['headline','Headline sentence','area'],['photo','Portrait','img'],['email','Email'],['location','Location'],['status','Availability note','area'],['bio','About you (one paragraph per line)','lines'],['tags','Keyword chips (one per line)','lines']];
-const LISTS={
- links:{label:'Profile links (Google Scholar, ORCID, LinkedIn). Empty links stay hidden.',t:'label',f:[['label','Label'],['url','URL']]},
- news:{label:'Latest news (newest first)',t:'text',f:[['date','Date'],['text','Text','area']]},
- journey:{label:'Journey (three stops work best)',t:'place',f:[['place','City'],['label','Degree or role'],['dates','Dates']]},
- research:{label:'Research themes',t:'title',f:[['title','Theme'],['text','Description','area']]},
- publications:{label:'Publications (the DOI link drives the live citation numbers)',t:'title',f:[['year','Year'],['type','Type','sel:journal,conference'],['authors','Authors'],['title','Title','area'],['venue','Journal or conference'],['url','DOI link, for example https://doi.org/10.1000/xyz'],['themes','Themes (one per line)','lines']]},
- experience:{label:'Experience',t:'role',f:[['role','Role'],['org','Organization'],['place','Place'],['dates','Dates'],['points','Highlights (one per line)','lines']]},
- education:{label:'Education',t:'degree',f:[['degree','Degree'],['school','School'],['dates','Dates'],['field','Field']]},
- talks:{label:'Talks and presentations',t:'event',f:[['event','Event'],['place','Place'],['date','Date']]},
- community:{label:'Community',t:'role',f:[['role','Role'],['org','Organization'],['dates','Dates'],['text','Description','area']]},
- teaching:{label:'Teaching',t:'title',f:[['title','Title'],['text','Description','area']]},
- resources:{label:'Resources (slides, datasets, write-ups)',t:'title',f:[['title','Title'],['text','Description','area'],['url','Link or file path']]},
- gallery:{label:'Gallery photos',t:'caption',f:[['src','Photo','img'],['caption','Caption']]}
-};
-const $=id=>document.getElementById(id);
+const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-let data,sha,repo,branch,tok;
-$('repo').value=localStorage.getItem('repo')||guessRepo();
-$('branch').value=localStorage.getItem('branch')||'main';
-tok=sessionStorage.getItem('tok')||'';$('tok').value=tok;
-function guessRepo(){const h=location.hostname;if(!h.endsWith('github.io'))return'';const o=h.split('.')[0];const p=location.pathname.split('/')[1];return o+'/'+(p&&p!=='admin'?p:h)}
+const initials=n=>String(n||'').split(/[\s-]+/).filter(Boolean).slice(0,2).map(x=>x[0]).join('').toUpperCase();
+
+/* ---------- sections ---------- */
+const SECTIONS=[
+ {id:'profile',label:'Profile & About',kind:'profile'},
+ {id:'news',label:'News & Updates',kind:'list',key:'news',title:'text',hint:'Shown in the scrolling bar and the news box. Newest first.',f:[['date','Date','text'],['text','Text','area','full']]},
+ {id:'education',label:'Education',kind:'list',key:'education',title:'degree',f:[['degree','Degree'],['field','Field'],['school','School','text','full'],['dates','Dates']]},
+ {id:'teaching',label:'Teaching',kind:'list',key:'teaching',title:'title',f:[['title','Title','text','full'],['text','Description','area','full']]},
+ {id:'experience',label:'Work Experience',kind:'list',key:'experience',title:'role',f:[['role','Role'],['org','Organization'],['place','Place'],['dates','Dates'],['points','Highlights (one per line)','lines','full']]},
+ {id:'research',label:'Research Themes',kind:'list',key:'research',title:'title',f:[['title','Theme','text','full'],['text','Description','area','full']]},
+ {id:'publications',label:'Publications',kind:'list',key:'publications',title:'title',hint:'The DOI link is what drives the live citation numbers on the home page.',f:[['title','Title','area','full'],['authors','Authors','text','full'],['venue','Journal or conference','text','full'],['year','Year'],['type','Type','sel:journal,conference'],['url','DOI link, e.g. https://doi.org/10.1000/xyz','text','full'],['themes','Themes (one per line)','lines','full']]},
+ {id:'talks',label:'Invited Talks',kind:'list',key:'talks',title:'event',f:[['event','Event','text','full'],['place','Place'],['date','Date']]},
+ {id:'community',label:'Community',kind:'list',key:'community',title:'role',f:[['role','Role'],['org','Organization'],['dates','Dates'],['text','Description','area','full']]},
+ {id:'journey',label:'Journey',kind:'list',key:'journey',title:'place',hint:'Three stops work best. They appear as the route strip on the home page.',f:[['place','City'],['label','Degree or role'],['dates','Dates','text','full']]},
+ {id:'resources',label:'Resources',kind:'list',key:'resources',title:'title',hint:'Slides, datasets and write-ups. Link to a file or web page.',f:[['title','Title','text','full'],['text','Description','area','full'],['url','Link or file path','text','full']]},
+ {id:'gallery',label:'Gallery',kind:'list',key:'gallery',title:'caption',f:[['src','Photo','img','full'],['caption','Caption','text','full']]},
+ {id:'backup',label:'Backup / Restore',kind:'backup'}
+];
+let data,orig,sha,repo,branch,tok,cur='profile',previews={};
+const dirty=()=>JSON.stringify(data)!==orig;
+
+/* ---------- GitHub ---------- */
 async function gh(path,opt={}){
   const put=opt.method==='PUT';
   const r=await fetch(`https://api.github.com/repos/${repo}/contents/${path}${put?'':'?ref='+encodeURIComponent(branch)}`,{...opt,headers:{Authorization:'Bearer '+tok,Accept:'application/vnd.github+json','Content-Type':'application/json'}});
@@ -79,68 +113,150 @@ async function gh(path,opt={}){
 }
 const fromB64=b=>new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\n/g,'')),c=>c.charCodeAt(0)));
 const toB64=s=>{let b='';new TextEncoder().encode(s).forEach(c=>b+=String.fromCharCode(c));return btoa(b)};
-$('go').onclick=async()=>{
-  repo=$('repo').value.trim();branch=$('branch').value.trim()||'main';tok=$('tok').value.trim();
-  $('msg').className='';$('msg').textContent='Connecting…';
+function guessRepo(){const h=location.hostname;if(!h.endsWith('github.io'))return'';const o=h.split('.')[0];const p=location.pathname.split('/')[1];return o+'/'+(p&&p!=='admin'?p:h)}
+
+/* ---------- login ---------- */
+function login(msg){
+  $('#root').innerHTML=`<div class="panel login"><h2>Sign in</h2><p class="hint">Enter your GitHub repository and a fine-grained access token with <b>Contents: Read and write</b> on that repository. The token stays in this browser tab and is cleared when you close it.</p>
+  <label>Repository (owner/name)<input id="repo" value="${esc(localStorage.getItem('repo')||guessRepo())}" placeholder="yourusername/yourusername.github.io"></label>
+  <label>Branch<input id="branch" value="${esc(localStorage.getItem('branch')||'main')}"></label>
+  <label>Access token<input id="tok" type="password" autocomplete="off" value="${esc(sessionStorage.getItem('tok')||'')}"></label>
+  <p><button class="pri" id="go">Connect</button></p><div id="lmsg">${msg?`<div class="msg err">${esc(msg)}</div>`:''}</div></div>`;
+  $('#go').onclick=connect;
+}
+async function connect(){
+  repo=$('#repo').value.trim();branch=$('#branch').value.trim()||'main';tok=$('#tok').value.trim();
+  $('#lmsg').innerHTML='<div class="msg">Connecting…</div>';
   try{
-    const f=await gh('content.json');sha=f.sha;data=JSON.parse(fromB64(f.content));
+    const f=await gh('content.json');sha=f.sha;data=JSON.parse(fromB64(f.content));orig=JSON.stringify(data);
     localStorage.setItem('repo',repo);localStorage.setItem('branch',branch);sessionStorage.setItem('tok',tok);
-    $('login').hidden=true;$('ed').hidden=false;draw();
-  }catch(e){$('msg').className='err';$('msg').textContent=e.message}
-};
-function field(p,label,type,val){
-  const a=`data-p="${p}" data-t="${(type||'').split(':')[0]}"`;
-  if(type==='img')return `<label>${esc(label)}<input ${a} value="${esc(val)}" placeholder="assets/photo.jpg"></label><label>Upload a new image (JPG or PNG, under 2 MB)<input type="file" accept="image/*" data-up="${p}"></label>`;
-  if(type&&type.startsWith('sel:'))return `<label>${esc(label)}<select ${a}>${type.slice(4).split(',').map(o=>`<option${o===val?' selected':''}>${o}</option>`).join('')}</select></label>`;
-  const v=type==='lines'?(val||[]).join('\n'):(val??'');
-  return `<label>${esc(label)}${type?`<textarea ${a}>${esc(v)}</textarea>`:`<input ${a} value="${esc(v)}">`}</label>`;
+    $('#nm').textContent=data.name||'Site editor';shell();
+  }catch(e){$('#lmsg').innerHTML=`<div class="msg err">${esc(e.message)}</div>`}
 }
+
+/* ---------- shell ---------- */
+function shell(){
+  $('#root').innerHTML=`<div class="toolbar"><div><b>Site editor</b> · <span class="stat" id="st">All changes saved</span></div>
+   <div class="btns"><button id="so">Sign out</button><a class="btn" href="../" target="_blank" rel="noopener">View site</a><button id="dc">Discard changes</button><button class="pri" id="sv">Save &amp; publish</button></div></div>
+   <div class="layout"><nav class="side" id="side" aria-label="Sections"></nav><div class="panel" id="panel"></div></div>`;
+  $('#so').onclick=()=>{if(dirty()&&!confirm('You have unsaved changes. Sign out anyway?'))return;sessionStorage.removeItem('tok');tok='';login()};
+  $('#dc').onclick=()=>{if(!dirty())return;if(confirm('Discard all unsaved changes?')){data=JSON.parse(orig);draw()}};
+  $('#sv').onclick=save;
+  draw();
+}
+function count(s){return s.kind==='list'?(data[s.key]||[]).length:s.id==='profile'?'':''}
 function draw(){
-  let h=TOP.map(([k,l,t])=>field(k,l,t,data[k])).join('');
-  for(const [k,L] of Object.entries(LISTS)){
-    h+=`<h2>${esc(L.label)}</h2>`;
-    (data[k]||[]).forEach((it,i)=>{
-      h+=`<fieldset><legend>${esc(it[L.t]||'New entry')}</legend>${L.f.map(([f,l,t])=>field(`${k}.${i}.${f}`,l,t,it[f])).join('')}
-      <button data-a="up" data-l="${k}" data-i="${i}">Move up</button><button data-a="down" data-l="${k}" data-i="${i}">Move down</button><button data-a="del" data-l="${k}" data-i="${i}">Remove</button></fieldset>`;
-    });
-    h+=`<button data-a="add" data-l="${k}">Add entry</button>`;
-  }
-  $('form').innerHTML=h;
+  $('#side').innerHTML=SECTIONS.map(s=>`<button data-s="${s.id}" class="${s.id===cur?'on':''}">${s.label}<small>${count(s)}</small></button>`).join('');
+  const s=SECTIONS.find(x=>x.id===cur);
+  $('#panel').innerHTML=s.kind==='profile'?profilePanel():s.kind==='backup'?backupPanel():listPanel(s);
+  status();
 }
-$('form').addEventListener('input',e=>{
-  const p=e.target.dataset.p;if(!p)return;
-  const parts=p.split('.');let o=data;
-  while(parts.length>1)o=o[parts.shift()];
-  o[parts[0]]=e.target.dataset.t==='lines'?e.target.value.split('\n').filter(x=>x.trim()):e.target.value;
+function status(){
+  const el=$('#st');if(!el)return;const d=dirty();
+  if(!el.classList.contains('err')||d){el.className='stat'+(d?' dirty':'');el.textContent=d?'Unsaved changes':'All changes saved'}
+  $('#sv').disabled=!d;$('#dc').disabled=!d;
+}
+function setStatus(t,cls){const el=$('#st');el.className='stat '+(cls||'');el.textContent=t}
+addEventListener('beforeunload',e=>{if(data&&dirty()){e.preventDefault();e.returnValue=''}});
+
+/* ---------- fields ---------- */
+function field(p,label,type,val,cls){
+  const t=(type||'text'),a=`data-p="${p}" data-t="${t.split(':')[0]}"`,c=cls?` class="${cls}"`:'';
+  if(t==='img')return imgField(p,label,val,cls);
+  if(t.startsWith('sel:'))return `<label${c}>${esc(label)}<select ${a}>${t.slice(4).split(',').map(o=>`<option${o===val?' selected':''}>${o}</option>`).join('')}</select></label>`;
+  if(t==='area')return `<label${c}>${esc(label)}<textarea ${a}>${esc(val)}</textarea></label>`;
+  if(t==='lines')return `<label${c}>${esc(label)}<textarea ${a}>${esc((val||[]).join('\n'))}</textarea></label>`;
+  if(t==='bio')return `<label${c}>${esc(label)}<textarea ${a} style="min-height:11rem">${esc((val||[]).join('\n\n'))}</textarea></label>`;
+  return `<label${c}>${esc(label)}<input ${a} value="${esc(val)}"></label>`;
+}
+function imgField(p,label,val,cls){
+  const src=previews[val]||(val?'../'+val:'');
+  return `<div class="${cls||''}"><label style="margin-bottom:.3rem">${esc(label)}</label><div class="photo sm"><div class="pv">${src?`<img src="${esc(src)}" alt="">`:'No photo'}</div>
+  <div class="btns"><label class="btn" style="margin:0;display:inline-block;width:auto;text-transform:none;letter-spacing:0;font-size:.85rem;color:var(--ink)">Upload photo<input type="file" accept="image/*" data-up="${p}" hidden></label>${val?`<button class="dng" data-rm="${p}">Remove</button>`:''}<span class="hint" style="margin:0">JPG or PNG, under 2 MB. ${val?esc(val):''}</span></div></div></div>`;
+}
+const getRef=p=>{const parts=p.split('.');let o=data;while(parts.length>1)o=o[parts.shift()];return [o,parts[0]]};
+
+/* ---------- panels ---------- */
+function profilePanel(){
+  const d=data,src=previews[d.photo]||(d.photo?'../'+d.photo:'');
+  return `<h2>Profile &amp; About</h2>
+  <div class="photo"><div class="pv">${src?`<img src="${esc(src)}" alt="">`:esc(initials(d.name))}</div><div class="btns">
+   <label class="btn" style="margin:0;display:inline-block;width:auto;text-transform:none;letter-spacing:0;font-size:.85rem;color:var(--ink)">Upload photo<input type="file" accept="image/*" data-up="photo" hidden></label>${d.photo?'<button class="dng" data-rm="photo">Remove</button>':''}
+   <span class="hint" style="margin:0">Portrait shown on the home page. JPG or PNG, under 2 MB, ideally taller than wide.</span></div></div>
+  <div class="grid">${field('name','Full name','text',d.name)}${field('subtitle','Line under your name (banner)','text',d.subtitle)}
+  ${field('email','Email','text',d.email)}${field('location','Location','text',d.location)}
+  ${field('headline','Tagline (one sentence)','area',d.headline,'full')}${field('status','Availability note (Contact page)','text',d.status,'full')}
+  ${field('bio','Biography (blank line between paragraphs)','bio',d.bio,'full')}${field('tags','Keyword chips (one per line)','lines',d.tags,'full')}</div>
+  <h3 class="sub">Profile links</h3><p class="hint">Google Scholar, ORCID, LinkedIn and similar. Links left empty stay hidden on the site.</p>
+  ${entries({key:'links',title:'label',f:[['label','Label'],['url','URL']]})}`;
+}
+function listPanel(s){
+  return `<h2>${s.label}<button class="pri" data-a="add" data-l="${s.key}">Add entry</button></h2>${s.hint?`<p class="hint">${s.hint}</p>`:''}${entries(s)||'<p class="hint">Nothing here yet. Choose Add entry to create the first one.</p>'}`;
+}
+function entries(s){
+  const arr=data[s.key]=data[s.key]||[];
+  return arr.map((it,i)=>`<div class="entry"><div class="head"><b>${esc(it[s.title]||'New entry')}</b><div class="tools"><button data-a="up" data-l="${s.key}" data-i="${i}" ${i?'':'disabled'}>Move up</button><button data-a="down" data-l="${s.key}" data-i="${i}" ${i<arr.length-1?'':'disabled'}>Move down</button><button class="dng" data-a="del" data-l="${s.key}" data-i="${i}">Remove</button></div></div>
+  <div class="grid">${s.f.map(([k,l,t,c])=>field(`${s.key}.${i}.${k}`,l,t,it[k],c)).join('')}</div></div>`).join('');
+}
+function backupPanel(){
+  return `<h2>Backup / Restore</h2><p class="hint">Download a copy of all your site content, or restore from a copy you saved earlier. Restoring loads the file into the editor; choose Save &amp; publish to make it live.</p>
+  <p><button id="dl">Download backup</button></p>
+  <label>Restore from a backup file<input type="file" accept="application/json,.json" id="rs"></label><div id="bmsg"></div>`;
+}
+
+/* ---------- events ---------- */
+document.addEventListener('input',e=>{
+  const p=e.target.dataset&&e.target.dataset.p;if(!p)return;
+  const [o,k]=getRef(p),t=e.target.dataset.t,v=e.target.value;
+  o[k]=t==='lines'?v.split('\n').map(x=>x.trim()).filter(Boolean):t==='bio'?v.split(/\n\s*\n/).map(x=>x.trim()).filter(Boolean):v;
+  if(p==='name')$('#nm').textContent=v||'Site editor';
+  status();
 });
-$('form').addEventListener('click',e=>{
-  const b=e.target.closest('button');if(!b)return;
-  const {a,l,i}=b.dataset;const arr=data[l]=data[l]||[];const n=+i;
-  if(a==='add')arr.push(Object.fromEntries(LISTS[l].f.map(([f,,t])=>[f,t==='lines'?[]:(t&&t.startsWith('sel:')?t.slice(4).split(',')[0]:'')])));
+document.addEventListener('click',e=>{
+  const sb=e.target.closest('#side button');if(sb){cur=sb.dataset.s;draw();return}
+  const rm=e.target.closest('[data-rm]');if(rm){const [o,k]=getRef(rm.dataset.rm);o[k]='';draw();return}
+  const b=e.target.closest('button[data-a]');if(!b)return;
+  const {a,l,i}=b.dataset,n=+i,arr=data[l]=data[l]||[];
+  const sec=SECTIONS.find(x=>x.key===l),fl=sec?sec.f:[['label'],['url']];
+  if(a==='add')arr.unshift(Object.fromEntries(fl.map(([f,,t])=>[f,t==='lines'?[]:(t&&t.startsWith('sel:')?t.slice(4).split(',')[0]:'')])));
   if(a==='del'&&confirm('Remove this entry?'))arr.splice(n,1);
   if(a==='up'&&n>0)[arr[n-1],arr[n]]=[arr[n],arr[n-1]];
   if(a==='down'&&n<arr.length-1)[arr[n+1],arr[n]]=[arr[n],arr[n+1]];
   draw();
 });
-$('form').addEventListener('change',async e=>{
-  const f=e.target.files&&e.target.files[0];const p=e.target.dataset.up;if(!f||!p)return;
-  if(f.size>2*1024*1024){$('msg2').className='err';$('msg2').textContent='Image is larger than 2 MB. Resize it and try again.';return}
-  $('msg2').className='';$('msg2').textContent='Uploading image…';
+document.addEventListener('change',async e=>{
+  const t=e.target;
+  if(t.id==='rs'&&t.files[0]){
+    try{const j=JSON.parse(await t.files[0].text());if(typeof j!=='object'||!j.name)throw 0;data=j;draw();setStatus('Backup loaded. Choose Save & publish to apply it.','dirty')}
+    catch(x){$('#bmsg').innerHTML='<div class="msg err">That file is not a valid site backup.</div>'}
+    return;
+  }
+  const p=t.dataset&&t.dataset.up,f=t.files&&t.files[0];if(!p||!f)return;
+  if(f.size>2*1024*1024){setStatus('Image is larger than 2 MB. Resize it and try again.','err');return}
+  setStatus('Uploading image…');
   try{
     const b64=await new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]);r.onerror=no;r.readAsDataURL(f)});
     const name='assets/'+Date.now()+'-'+f.name.replace(/[^a-zA-Z0-9._-]/g,'_');
     await gh(name,{method:'PUT',body:JSON.stringify({message:'Upload image from site editor',content:b64,branch})});
-    const parts=p.split('.');let o=data;while(parts.length>1)o=o[parts.shift()];o[parts[0]]=name;
-    draw();$('msg2').className='ok';$('msg2').textContent='Image uploaded. Choose Save changes to publish it.';
-  }catch(err){$('msg2').className='err';$('msg2').textContent=err.message}
+    previews[name]=URL.createObjectURL(f);
+    const [o,k]=getRef(p);o[k]=name;draw();setStatus('Image uploaded. Choose Save & publish to use it.','dirty');
+  }catch(err){setStatus(err.message,'err')}
 });
-$('save').onclick=async()=>{
-  $('msg2').className='';$('msg2').textContent='Saving…';
+document.addEventListener('click',e=>{
+  if(e.target.id==='dl'){
+    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
+    a.download='site-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();
+  }
+});
+async function save(){
+  setStatus('Saving…');$('#sv').disabled=true;
   try{
-    const r=await gh('content.json',{method:'PUT',body:JSON.stringify({message:'Update content from site editor',content:toB64(JSON.stringify(data,null,2)+'\n'),sha,branch})});
-    sha=r.content.sha;$('msg2').className='ok';$('msg2').textContent='Saved. The live site updates in about a minute.';
-  }catch(e){$('msg2').className='err';$('msg2').textContent=e.message}
-};
+    const body=JSON.stringify(data,null,2)+'\n';
+    const r=await gh('content.json',{method:'PUT',body:JSON.stringify({message:'Update content from site editor',content:toB64(body),sha,branch})});
+    sha=r.content.sha;orig=JSON.stringify(data);status();setStatus('Published. The live site updates in about a minute.');
+  }catch(e){setStatus(e.message,'err');$('#sv').disabled=false}
+}
+login();
 </script>
 </body>
 </html>
